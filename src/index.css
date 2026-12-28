@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Devanagari", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #181310;
+    color: #f5ede1;
+    overflow: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle warm parchment scrollbars inside drawers/modals */
+.scroll-warm::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-warm::-webkit-scrollbar-track {
+  background: rgba(24, 19, 16, 0.2);
+}
+.scroll-warm::-webkit-scrollbar-thumb {
+  background: rgba(217, 155, 78, 0.45);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
